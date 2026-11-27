@@ -1026,3 +1026,35 @@ footer #joinForm{border-radius:calc(var(--g3-sm) * var(--g3-k));overflow:hidden}
 .team .member{flex:0 1 calc((100% - 44px) / 3);min-width:0}
 @media (max-width:900px){.team .member{flex-basis:calc((100% - 16px) / 2)}}
 @media (max-width:560px){.team .member{flex-basis:100%}}
+/* Holiday gift card pop-up (js/gift-pop.js) */
+.gp{position:fixed;inset:0;z-index:330;display:grid;place-items:center;padding:16px;background:rgba(8,9,11,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s ease}
+.gp[hidden]{display:none}
+.gp.on{opacity:1}
+html.gp-open{overflow:hidden}
+.gp-card{position:relative;width:min(600px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:56px 64px 40px;text-align:center;color:var(--ivory);background:radial-gradient(120% 80% at 50% 115%,rgba(176,112,63,.42) 0%,rgba(176,112,63,.10) 45%,rgba(26,30,34,0) 70%),#15191d;border:1px solid rgba(224,154,94,.32);border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.6);transform:translateY(14px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.gp.on .gp-card{transform:none}
+.gp-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:22px;background:none;color:rgba(243,238,229,.72);cursor:pointer;display:grid;place-items:center}
+.gp-x:hover{color:var(--ivory)}
+.gp-eye{color:var(--ember-hot);margin-bottom:22px}
+.gp-title{font-size:52px;line-height:1.05;color:var(--ivory);margin:0}
+.gp-line{width:1px;height:36px;margin:24px auto;background:linear-gradient(var(--ember-hot),rgba(224,154,94,0))}
+.gp-lede{max-width:420px;margin:0 auto 30px;font-size:17px;line-height:1.65;color:rgba(243,238,229,.78)}
+.gp-go{display:inline-flex;align-items:center;justify-content:center;min-width:300px;min-height:60px;padding:0 32px;box-sizing:border-box;border-radius:14px;background:linear-gradient(180deg,#eaa76c 0%,#d58f55 100%);color:#1a1208!important;font-size:14px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;box-shadow:0 10px 34px rgba(224,154,94,.35);transition:transform .2s,box-shadow .2s}
+.gp-go:hover{transform:translateY(-1px);box-shadow:0 14px 40px rgba(224,154,94,.45)}
+.gp-later{display:block;margin:18px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:rgba(243,238,229,.82);font:inherit;font-size:13px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:7px;text-decoration-color:rgba(243,238,229,.35)}
+.gp-later:hover{color:var(--ivory)}
+.gp-fine{margin:14px 0 0;font-size:12px;letter-spacing:.04em;color:rgba(243,238,229,.58)}
+@media (max-width:600px){
+  .gp{place-items:end stretch;padding:0}
+  .gp-card{width:100%;max-height:92dvh;padding:30px 28px calc(30px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border-width:1px 0 0;transform:translateY(100%)}
+  .gp-card::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:rgba(243,238,229,.25);margin:-16px auto 18px}
+  .gp-x{top:6px;right:6px}
+  .gp-eye{font-size:11px;margin-bottom:16px}
+  .gp-title{font-size:36px;line-height:1.08}
+  .gp-line{height:28px;margin:18px auto}
+  .gp-lede{font-size:16px;line-height:1.6;margin-bottom:24px}
+  .gp-go{display:flex;width:100%;min-width:0;min-height:56px;font-size:13px;letter-spacing:.28em}
+  .gp-later{margin-top:12px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.gp,.gp-card{transition:none}}
+.gp-card:focus{outline:none}
