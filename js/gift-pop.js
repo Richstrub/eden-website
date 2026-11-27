@@ -23,26 +23,9 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   }
-  function snow() {   // same falling snow as the Instagram post: soft flakes behind the words, a few big blurred ones in front
-    var back = document.getElementById('gpSnow'); if (!back || back.childNodes.length) return;
-    var card = box.querySelector('.gp-card'), front = back.cloneNode(false), small = window.innerWidth < 600;
-    front.removeAttribute('id'); front.className = 'gp-snow front'; card.appendChild(front);
-    function r(s) { var x = Math.sin(s * 9301 + 49297) * 233280; return x - Math.floor(x); }
-    function fill(el, n, seed, minR, maxR, minDur, maxDur, blur, maxOp) {
-      var html = '';
-      for (var i = 0; i < n; i++) {
-        var size = minR + r(seed + i * 1.3) * (maxR - minR), dur = minDur + r(seed + i * 2.7) * (maxDur - minDur), sway = 3 + r(seed + i * 4.1) * 4;
-        html += '<div class="gp-flake" style="left:' + (r(seed + i * 3.1) * 100).toFixed(2) + '%;animation-duration:' + dur.toFixed(2) + 's;animation-delay:-' + (r(seed + i * 7.7) * dur).toFixed(2) + 's;opacity:' + (0.3 + r(seed + i * 8.8) * maxOp).toFixed(2) + (blur ? ';filter:blur(' + blur + 'px)' : '') + '">' +
-          '<i style="width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1) + 'px;--sway:' + ((r(seed + i * 5.5) > 0.5 ? 1 : -1) * (8 + r(seed + i * 6.6) * 22)).toFixed(0) + 'px;animation-duration:' + sway.toFixed(2) + 's;animation-delay:-' + (r(seed + i * 9.9) * sway).toFixed(2) + 's"></i></div>';
-      }
-      el.innerHTML = html;
-    }
-    fill(back, small ? 45 : 70, 11, 2.5, 7, 7, 13, 0, 0.6);
-    fill(front, small ? 4 : 6, 71, 9, 15, 5, 8, 1.2, 0.3);
-  }
   function open() {
     if (wrongPage() || busy()) return;
-    remember(); lastFocus = document.activeElement; snow();
+    remember(); lastFocus = document.activeElement;
     box.hidden = false; document.documentElement.classList.add('gp-open');
     requestAnimationFrame(function () { box.classList.add('on'); box.querySelector('.gp-card').focus({ preventScroll: true }); });
     document.addEventListener('keydown', onKey, true);

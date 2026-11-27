@@ -1057,17 +1057,8 @@ html.gp-open{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.gp,.gp-card{transition:none}}
 .gp-card:focus{outline:none}
-/* falling snow inside the gift pop-up (same look as the Instagram post) */
-.gp-card>:not(.gp-snow):not(.gp-x){position:relative;z-index:1}
-.gp-card>.gp-x{z-index:3}
-.gp-card>.gp-snow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:inherit}
-.gp-card>.gp-snow.front{z-index:2}
-.gp-flake{position:absolute;top:0;height:100%;animation:gpFall linear infinite;will-change:transform}
-.gp-flake i{display:block;margin-top:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,252,246,.95) 0%,rgba(255,252,246,.55) 45%,rgba(255,252,246,0) 72%);animation:gpSway ease-in-out infinite}
-@keyframes gpFall{from{transform:translateY(0)}to{transform:translateY(calc(100% + 40px))}}
-@keyframes gpSway{0%,100%{transform:translateX(0)}50%{transform:translateX(var(--sway))}}
-@media (prefers-reduced-motion:reduce){.gp-flake,.gp-flake i{animation-play-state:paused}}
 /* gift pop-up, fire photo version: the kitchen photo across the top, fading into the card */
+.gp-card>.gp-x{z-index:3}
 .gp-card{padding-top:0}
 .gp-photo{position:relative;height:270px;margin:0 -64px 26px;border-radius:17px 17px 0 0;background:linear-gradient(180deg,rgba(15,18,21,.5) 0%,rgba(15,18,21,0) 34%,rgba(21,25,29,0) 58%,#15191d 100%),url(../assets/images/gift-kitchen-fire.jpg) 62% 42%/cover}
 .gp-wm{position:absolute;top:34px;left:0;right:0;font-family:var(--serif);font-weight:300;font-size:30px;letter-spacing:.42em;padding-left:.42em;color:var(--ivory);text-shadow:0 2px 18px rgba(0,0,0,.6)}
