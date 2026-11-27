@@ -1085,3 +1085,20 @@ html.gp-open{overflow:hidden}
   .gp-go{min-width:0}
   .gp-later{margin:14px 0 0;padding:0}
 }
+/* computer and iPad: the gift pop-up slides up from the bottom as a full-width sheet about half the screen tall */
+@media (min-width:601px){
+  .gp{place-items:end stretch;padding:0}
+  .gp-card{width:100%;height:50vh;min-height:440px;max-height:none;padding:96px max(56px,7vw) 40px;border-radius:22px 22px 0 0;border-width:1px 0 0;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;justify-content:center}
+  .gp-photo{border-radius:21px 21px 0 0;background-position:0 0,0 0,0 0,64% 46%}
+  .gp-photo{background-image:linear-gradient(90deg,rgba(10,12,14,.95) 0%,rgba(10,12,14,.86) 28%,rgba(10,12,14,.35) 50%,rgba(10,12,14,0) 68%),linear-gradient(0deg,rgba(10,12,14,.5) 0%,rgba(10,12,14,0) 30%),linear-gradient(180deg,rgba(10,12,14,.4) 0%,rgba(10,12,14,0) 25%),url(../assets/images/gift-kitchen-fire.jpg)}
+  .gp-wm{top:36px;left:max(56px,7vw);font-size:30px}
+  .gp-card .gp-eye::before{display:none}
+  .gp-title{max-width:560px;font-size:44px}
+  .gp-card .gp-lede{max-width:480px;margin:16px 0 24px;font-size:16px}
+  .gp-btns{display:flex;align-items:center;gap:26px}
+  .gp-later{margin:0}
+}
+@media (min-width:601px) and (prefers-reduced-motion:reduce){.gp-card{transition:none}}
+@media (min-width:601px) and (max-width:1024px){
+  .gp-photo{background-image:linear-gradient(90deg,rgba(10,12,14,.96) 0%,rgba(10,12,14,.9) 46%,rgba(10,12,14,.45) 70%,rgba(10,12,14,0) 88%),linear-gradient(0deg,rgba(10,12,14,.5) 0%,rgba(10,12,14,0) 30%),linear-gradient(180deg,rgba(10,12,14,.4) 0%,rgba(10,12,14,0) 25%),url(../assets/images/gift-kitchen-fire.jpg);background-position:0 0,0 0,0 0,80% 46%}
+}
