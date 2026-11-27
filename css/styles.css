@@ -1067,3 +1067,16 @@ html.gp-open{overflow:hidden}
 @keyframes gpFall{from{transform:translateY(0)}to{transform:translateY(calc(100% + 40px))}}
 @keyframes gpSway{0%,100%{transform:translateX(0)}50%{transform:translateX(var(--sway))}}
 @media (prefers-reduced-motion:reduce){.gp-flake,.gp-flake i{animation-play-state:paused}}
+/* gift pop-up, fire photo version: the kitchen photo across the top, fading into the card */
+.gp-card{padding-top:0}
+.gp-photo{position:relative;height:270px;margin:0 -64px 26px;border-radius:17px 17px 0 0;background:linear-gradient(180deg,rgba(15,18,21,.5) 0%,rgba(15,18,21,0) 34%,rgba(21,25,29,0) 58%,#15191d 100%),url(../assets/images/gift-kitchen-fire.jpg) 62% 42%/cover}
+.gp-wm{position:absolute;top:34px;left:0;right:0;font-family:var(--serif);font-weight:300;font-size:30px;letter-spacing:.42em;padding-left:.42em;color:var(--ivory);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.gp-card .gp-eye{margin-bottom:16px}
+.gp-card .gp-lede{margin-top:22px}
+@media (max-width:600px){
+  .gp-card{padding-top:0}
+  .gp-card::before{position:absolute;left:50%;top:10px;z-index:3;margin:0 0 0 -20px;background:rgba(243,238,229,.55)}
+  .gp-photo{height:190px;margin:0 -28px 18px;border-radius:21px 21px 0 0;background-image:linear-gradient(180deg,rgba(15,18,21,.5) 0%,rgba(15,18,21,0) 34%,rgba(21,25,29,0) 58%,#15191d 100%),url(../assets/images/gift-kitchen-fire-800.jpg)}
+  .gp-wm{top:30px;font-size:24px}
+  .gp-card .gp-lede{margin-top:16px}
+}

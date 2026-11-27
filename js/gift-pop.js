@@ -58,6 +58,9 @@
   go.addEventListener('click', function () { setTimeout(close, 50); });
   box.addEventListener('click', function (e) { if (e.target === box) close(); });
   window.addEventListener('hashchange', function () { if (!box.hidden && wrongPage()) close(); });
-  function arm() { setTimeout(open, DELAY); }
+  function arm() {   // fetch the kitchen photo first so the pop-up opens with it in place
+    var img = new Image(); img.src = 'assets/images/gift-kitchen-fire' + (window.innerWidth <= 600 ? '-800' : '') + '.jpg';
+    setTimeout(open, DELAY);
+  }
   if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm);
 })();
