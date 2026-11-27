@@ -1071,3 +1071,17 @@ html.gp-open{overflow:hidden}
   .gp-wm{top:30px;font-size:24px}
   .gp-card .gp-lede{margin-top:16px}
 }
+/* gift pop-up on computer and iPad: like the Square gift card, the kitchen photo fills the card with a dark
+   left-to-right gradient and the words sit on the left (the phone keeps its photo strip and bottom sheet) */
+@media (min-width:601px){
+  .gp-card{width:min(900px,100%);padding:116px 56px 44px;text-align:left;background:#0f1215}
+  .gp-card>:not(.gp-photo):not(.gp-x){position:relative;z-index:1}
+  .gp-photo{position:absolute;inset:0;z-index:0;height:auto;margin:0;border-radius:17px;background:linear-gradient(90deg,rgba(10,12,14,.95) 0%,rgba(10,12,14,.84) 34%,rgba(10,12,14,.32) 60%,rgba(10,12,14,0) 78%),linear-gradient(0deg,rgba(10,12,14,.55) 0%,rgba(10,12,14,0) 34%),linear-gradient(180deg,rgba(10,12,14,.45) 0%,rgba(10,12,14,0) 28%),url(../assets/images/gift-kitchen-fire.jpg) 64% 40%/cover}
+  .gp-wm{top:46px;left:56px;right:auto;padding-left:0;font-size:36px;text-align:left}
+  .gp-card .gp-eye{margin-bottom:14px}
+  .gp-card .gp-eye::before{content:"";display:block;width:56px;height:1px;background:var(--ember-hot);margin-bottom:18px}
+  .gp-title{max-width:420px;font-size:46px}
+  .gp-card .gp-lede{max-width:380px;margin:20px 0 28px}
+  .gp-go{min-width:0}
+  .gp-later{margin:14px 0 0;padding:0}
+}
