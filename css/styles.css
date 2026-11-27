@@ -1043,7 +1043,6 @@ html.gp-open{overflow:hidden}
 .gp-go:hover{transform:translateY(-1px);box-shadow:0 14px 40px rgba(224,154,94,.45)}
 .gp-later{display:block;margin:18px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:rgba(243,238,229,.82);font:inherit;font-size:13px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:7px;text-decoration-color:rgba(243,238,229,.35)}
 .gp-later:hover{color:var(--ivory)}
-.gp-fine{margin:14px 0 0;font-size:12px;letter-spacing:.04em;color:rgba(243,238,229,.58)}
 @media (max-width:600px){
   .gp{place-items:end stretch;padding:0}
   .gp-card{width:100%;max-height:92dvh;padding:30px 28px calc(30px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border-width:1px 0 0;transform:translateY(100%)}
@@ -1058,3 +1057,13 @@ html.gp-open{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.gp,.gp-card{transition:none}}
 .gp-card:focus{outline:none}
+/* falling snow inside the gift pop-up (same look as the Instagram post) */
+.gp-card>:not(.gp-snow):not(.gp-x){position:relative;z-index:1}
+.gp-card>.gp-x{z-index:3}
+.gp-card>.gp-snow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.gp-card>.gp-snow.front{z-index:2}
+.gp-flake{position:absolute;top:0;height:100%;animation:gpFall linear infinite;will-change:transform}
+.gp-flake i{display:block;margin-top:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,252,246,.95) 0%,rgba(255,252,246,.55) 45%,rgba(255,252,246,0) 72%);animation:gpSway ease-in-out infinite}
+@keyframes gpFall{from{transform:translateY(0)}to{transform:translateY(calc(100% + 40px))}}
+@keyframes gpSway{0%,100%{transform:translateX(0)}50%{transform:translateX(var(--sway))}}
+@media (prefers-reduced-motion:reduce){.gp-flake,.gp-flake i{animation-play-state:paused}}
