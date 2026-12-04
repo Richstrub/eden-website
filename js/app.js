@@ -265,7 +265,7 @@
       osm='<iframe title="Map: '+esc(m.place||D.producer)+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox='+bbox+'&amp;layer=mapnik&amp;marker='+m.lat+','+m.lng+'"></iframe>';
       // m.art: Eden's own engraved-style map (tools/wine-map), loaded into the page so its lettering uses the site's typeface
       mapH='<figure class="wd-map">'+(m.art?'<div class="wd-art" data-art="'+esc(m.art)+'"></div>':osm)+
-        '<figcaption><span>'+esc(m.place||D.producer)+(m.art?'<small class="wd-credit">Map data © OpenStreetMap contributors · elevation: AWS Terrain Tiles</small>':'')+'</span>'+(document.body.classList.contains('on-ipad')?'':'<a href="https://www.google.com/maps/search/?api=1&amp;query='+m.lat+','+m.lng+'" target="_blank" rel="noopener">Open in Maps</a>')+'</figcaption></figure>';
+        '<figcaption><span>'+esc(m.place||D.producer)+(m.art?'<small class="wd-credit">'+esc(m.credit||'Map data © OpenStreetMap contributors · elevation: AWS Terrain Tiles')+'</small>':'')+'</span>'+(document.body.classList.contains('on-ipad')?'':'<a href="https://www.google.com/maps/search/?api=1&amp;query='+m.lat+','+m.lng+'" target="_blank" rel="noopener">Open in Maps</a>')+'</figcaption></figure>';
     }
     var aw=(D.awards||[]).map(function(a){var pts=/^\d{2,3}\+?$/.test(a.score||'');return '<li><span class="wd-score'+(pts?'':a.score?' word':' txt')+'">'+(pts?esc(a.score)+'<small>pts</small>':a.score?esc(a.score):'&#9733;')+'</span><span class="wd-aw"><b>'+esc(a.by)+'</b>'+(a.note?'<span>'+esc(a.note)+'</span>':'')+'</span></li>'}).join('');
     var facts=(D.facts||[]).map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>'}).join('');
