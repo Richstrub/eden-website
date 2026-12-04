@@ -2,7 +2,7 @@
  * awards, photo and map are in assets/wines/<id>.json, loaded when a guest taps it.
  * match: every word must appear in the menu section + name + note (accents and case don't matter); when several
  * entries match, the one with the most words wins. A word starting with "-" must not appear ("-cocktails"). */
-window.EDEN_WINE_V = '9';
+window.EDEN_WINE_V = '10';
 window.EDEN_WINE_DETAILS = [
   {"id": "raventos-de-nit", "match": "raventos blanc nit", "kind": "wine"},
   {"id": "bonnet-ponson-coteaux-champenois-chamery-rouge-2022", "match": "bonnet ponson chamery rouge", "kind": "wine"},
@@ -197,6 +197,8 @@ window.EDEN_WINE_DETAILS = [
   {"id": "lakewood-vineyards-gigliotti-vineyards-pinot-gris-2023", "match": "lakewood vineyards gigliotti pinot gris", "kind": "wine"},
   {"id": "lakewood-vineyards-lemberger-2021", "match": "lakewood vineyards lemberger", "kind": "wine"},
   {"id": "lakewood-vineyards-port-2020", "match": "lakewood vineyards port", "kind": "wine"},
+  {"id": "the-language-of-yes-cuvee-sinso-2022", "match": "language yes sinso", "kind": "wine"},
+  {"id": "tenuta-di-ceppaiano-keith-haring-toscana-2017", "match": "ceppaiano haring", "kind": "wine"},
   {"id": "lamoreaux-landing-block-137-merlot-2021", "match": "lamoreaux landing block 137 merlot", "kind": "wine"},
   {"id": "lamoreaux-landing-riesling-ice-wine-2019", "match": "lamoreaux landing riesling ice", "kind": "wine"},
   {"id": "lieb-cellars-estate-sauvignon-blanc-2023", "match": "lieb cellars north fork long island sauvignon blanc", "kind": "wine"},
