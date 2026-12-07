@@ -2,7 +2,7 @@
  * awards, photo and map are in assets/wines/<id>.json, loaded when a guest taps it.
  * match: every word must appear in the menu section + name + note (accents and case don't matter); when several
  * entries match, the one with the most words wins. A word starting with "-" must not appear ("-cocktails"). */
-window.EDEN_WINE_V = '12';
+window.EDEN_WINE_V = '13';
 window.EDEN_WINE_DETAILS = [
   {"id": "raventos-de-nit", "match": "raventos blanc nit", "kind": "wine"},
   {"id": "bonnet-ponson-coteaux-champenois-chamery-rouge-2022", "match": "bonnet ponson chamery rouge", "kind": "wine"},
@@ -122,6 +122,7 @@ window.EDEN_WINE_DETAILS = [
   {"id": "chateau-pontet-canet-pauillac-2016", "match": "chateau pontet canet pauillac bordeaux blend 2016", "kind": "wine"},
   {"id": "chateau-pontet-canet-pauillac-2005", "match": "chateau pontet canet pauillac bordeaux blend 2005", "kind": "wine"},
   {"id": "chateau-smith-haut-lafitte-rouge-2015", "match": "chateau smith haut lafitte pessac leognan grand cru classe black label bordeaux blend", "kind": "wine"},
+  {"id": "chateau-smith-haut-lafitte-rouge-2014", "match": "chateau smith haut lafitte 2014", "kind": "wine"},
   {"id": "chateau-talbot-saint-julien-2010", "match": "chateau talbot saint julien grand cru classe bordeaux blend", "kind": "wine"},
   {"id": "chiara-condello-le-lucciole-romagna-sangiovese-predappio-ris", "match": "chiara condello lucciole predappio riserva sangiovese", "kind": "wine"},
   {"id": "col-dei-venti-lampio-langhe-nebbiolo-2018", "match": "col dei venti langhe lampio nebbiolo", "kind": "wine"},
