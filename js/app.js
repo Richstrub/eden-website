@@ -222,6 +222,8 @@
     return (wdMemo[n]=best);
   }
   function wKind(i){var e=(window.EDEN_WINE_DETAILS||[])[i];return e&&e.kind==='spirit'?'spirit':'wine'}
+  // a wine or spirit with no tasting note on the menu borrows the short one from its About file (js/wine-details.js "blurb")
+  function descOf(it,sec){if(it.desc)return it.desc;var L=window.EDEN_WINE_DETAILS,i=wineDetail(it,sec);return i>=0&&L&&L[i]&&L[i].blurb?L[i].blurb:''}
   function moreAttr(it,sec){var i=wineDetail(it,sec);return i<0?'':' data-more="'+i+'" tabindex="0" role="button" aria-haspopup="dialog" aria-label="'+esc(it.name)+': more about this '+wKind(i)+'"'}
   function moreHint(it,c,sec){var i=wineDetail(it,sec);return i<0?'':'<span class="'+c+'-more">About this '+wKind(i)+' &rsaquo;</span>'}
   var wdOpen=null,wdCache={},wdWant=0;
@@ -473,7 +475,7 @@
         if(anc&&cutOf(it))return; // tonight's cuts sit inside the Specialty Cuts line as a subsection
         h+='<li class="mi'+(cutsAnchor(it)&&subs.length?' mi-cutsec':'')+(wineDetail(it,g.title)<0&&!cutOf(it)&&!cutsAnchor(it)?'':' has-more')+'"'+moreAttr(it,g.title)+cutAttr(it)+(it.country?' data-country="'+esc(it.country)+'" data-app="'+esc(it.app||'')+'"':'')+(idp==='wg-'?' data-q="'+esc(padNorm([it.name,it.src,it.country,it.appellation,it.app,it.grape,it.desc,g.title,it.glass?'by the glass':''].join(' ')))+'"':'')+'><div class="mi-head"><span class="mi-name">'+esc(it.name)+dietHTML(it,'mi')+'</span><span class="mi-dots"></span><span class="mi-price">'+esc(cutPrice(it))+'</span></div>';
         if(it.src)h+=srcHTML(it.src,'mi-src');
-        if(it.desc)h+='<div class="mi-desc">'+esc(it.desc)+'</div>';
+        var dd=descOf(it,g.title);if(dd)h+='<div class="mi-desc">'+esc(dd)+'</div>';
         h+=moreHint(it,'mi',g.title)+cutHint(it,'mi');
         if(cutsAnchor(it)&&subs.length)h+=subCutsHTML(subs,'mi');
         h+=pairHTML(it,'mi');
@@ -726,7 +728,7 @@
         if(anc&&cutOf(it))return;
         h+='<div class="pad-item'+(cutsAnchor(it)&&subs.length?' pad-cutsec':'')+(wineDetail(it,g.title)<0&&!cutOf(it)&&!cutsAnchor(it)?'':' has-more')+'"'+moreAttr(it,g.title)+cutAttr(it)+(it.country?' data-country="'+esc(it.country)+'" data-app="'+esc(it.app||'')+'"':'')+(wine?' data-q="'+esc(padNorm([it.name,it.src,it.country,it.appellation,it.app,it.grape,it.desc,g.title,it.glass?'by the glass':''].join(' ')))+'"':'')+'><div class="pad-ih"><span class="pad-name">'+esc(it.name)+dietHTML(it,'pad')+'</span><span class="pad-dots"></span><span class="pad-price">'+esc(cutPrice(it))+'</span></div>';
         if(it.src)h+=srcHTML(it.src,'pad-src');
-        if(it.desc)h+='<div class="pad-desc">'+esc(it.desc)+'</div>';
+        var pd=descOf(it,g.title);if(pd)h+='<div class="pad-desc">'+esc(pd)+'</div>';
         h+=moreHint(it,'pad',g.title)+cutHint(it,'pad');
         if(cutsAnchor(it)&&subs.length)h+=subCutsHTML(subs,'pad');
         h+=pairHTML(it,'pad');

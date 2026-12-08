@@ -2,7 +2,7 @@
  * awards, photo and map are in assets/wines/<id>.json, loaded when a guest taps it.
  * match: every word must appear in the menu section + name + note (accents and case don't matter); when several
  * entries match, the one with the most words wins. A word starting with "-" must not appear ("-cocktails"). */
-window.EDEN_WINE_V = '15';
+window.EDEN_WINE_V = '16';
 window.EDEN_WINE_DETAILS = [
   {"id": "raventos-de-nit", "match": "raventos blanc nit", "kind": "wine"},
   {"id": "bonnet-ponson-coteaux-champenois-chamery-rouge-2022", "match": "bonnet ponson chamery rouge", "kind": "wine"},
@@ -199,21 +199,21 @@ window.EDEN_WINE_DETAILS = [
   {"id": "lakewood-vineyards-lemberger-2021", "match": "lakewood vineyards lemberger", "kind": "wine"},
   {"id": "lakewood-vineyards-port-2020", "match": "lakewood vineyards port", "kind": "wine"},
   {"id": "lakewood-vineyards-pinot-gris-2024", "match": "lakewood vineyards pinot gris -gigliotti", "kind": "wine"},
-  {"id": "the-villa-estate-frontenac-gris-2025", "match": "villa estate frontenac gris", "kind": "wine"},
-  {"id": "the-villa-estate-pinot-noir-2025", "match": "villa estate pinot noir", "kind": "wine"},
-  {"id": "the-villa-estate-blaufrankisch-2025", "match": "villa estate blaufrankisch", "kind": "wine"},
-  {"id": "ravines-chardonnay-2022", "match": "ravines cellars chardonnay", "kind": "wine"},
-  {"id": "millbrook-tocai-friulano-reserve-2025", "match": "millbrook tocai", "kind": "wine"},
+  {"id": "the-villa-estate-frontenac-gris-2025", "match": "villa estate frontenac gris", "kind": "wine", "blurb": "A cold-hardy grape grown on the estate above Cazenovia Lake, made in a juicy, fruit-forward style: fresh pineapple, mango and a hint of cotton candy, with bright acidity to balance the sweetness."},
+  {"id": "the-villa-estate-pinot-noir-2025", "match": "villa estate pinot noir", "kind": "wine", "blurb": "From the new Cazenovia estate overlooking the lake: bright cherry and raspberry, silky tannins and a cool, fresh finish. Lovely lightly chilled."},
+  {"id": "the-villa-estate-blaufrankisch-2025", "match": "villa estate blaufrankisch", "kind": "wine", "blurb": "Austria’s great red grape grown in Central New York, earthy and robust: blackberry, black pepper and baking spice over savoury mushroom notes."},
+  {"id": "ravines-chardonnay-2022", "match": "ravines cellars chardonnay", "kind": "wine", "blurb": "Organically farmed, mostly from the White Springs vineyard on Seneca Lake: Meyer lemon, white flowers and a touch of nutmeg, ripe pear and mango over stony minerality, with a creamy texture and a long, juicy finish."},
+  {"id": "millbrook-tocai-friulano-reserve-2025", "match": "millbrook tocai", "kind": "wine", "blurb": "Estate Friulano from the Hudson Valley, made in stainless steel with no oak: gooseberry, Anjou pear, key lime and meadow flowers, with rounded acidity and a supple, faintly bitter-almond finish."},
   {"id": "m-chapoutier-crozes-hermitage-les-meysonniers-2023", "match": "chapoutier meysonniers", "kind": "wine"},
-  {"id": "grace-tyler-estate-winery-cabernet-franc-clone-623", "match": "grace tyler cabernet franc 623", "kind": "wine"},
-  {"id": "grace-tyler-estate-winery-blueberry-wine", "match": "grace tyler blueberry", "kind": "wine"},
+  {"id": "grace-tyler-estate-winery-cabernet-franc-clone-623", "match": "grace tyler cabernet franc 623", "kind": "wine", "blurb": "Cabernet Franc from a family farm winery on the north shore of Oneida Lake: red cherry and raspberry with a peppery, herbal lift, medium-bodied, with fine tannins."},
+  {"id": "grace-tyler-estate-winery-blueberry-wine", "match": "grace tyler blueberry", "kind": "wine", "blurb": "A small-batch fruit wine from the shores of Oneida Lake: ripe blueberry and blueberry jam with a touch of spice, sweet and juicy."},
   {"id": "lopez-de-heredia-vina-tondonia-reserva-2013", "match": "heredia tondonia reserva", "kind": "wine"},
   {"id": "lopez-de-heredia-vina-bosconia-reserva-2015", "match": "heredia bosconia reserva", "kind": "wine"},
   {"id": "glenora-wine-cellars-iced-vidal-blanc", "match": "glenora vidal ice", "kind": "wine"},
-  {"id": "rastignac-pineau-des-charentes", "match": "pineau rastignac", "kind": "wine"},
-  {"id": "botromagno-gravisano-passito-di-malvasia-2015", "match": "botromagno gravisano", "kind": "wine"},
+  {"id": "rastignac-pineau-des-charentes", "match": "pineau rastignac", "kind": "wine", "blurb": "The Cognac region’s classic aperitif from Château des Plassons: fresh Ugni Blanc juice blended with the estate’s own Cognac and aged two years in old oak. Honey, dried apricot, raisin and a warm, nutty finish."},
+  {"id": "botromagno-gravisano-passito-di-malvasia-2015", "match": "botromagno gravisano", "kind": "wine", "blurb": "A rare sweet wine from Gravina in Puglia: Malvasia dried on straw mats for a month, then fermented slowly in barrique; about 3,000 bottles made. Apricot, honeyed peach, orange peel and almond."},
   {"id": "hollerhorn-distilling-wassermelone", "match": "hollerhorn wassermelone", "kind": "spirit"},
-  {"id": "the-language-of-yes-cuvee-sinso-2022", "match": "language yes sinso", "kind": "wine"},
+  {"id": "the-language-of-yes-cuvee-sinso-2022", "match": "language yes", "kind": "wine"},
   {"id": "tenuta-di-ceppaiano-keith-haring-toscana-2017", "match": "ceppaiano haring", "kind": "wine"},
   {"id": "lamoreaux-landing-block-137-merlot-2021", "match": "lamoreaux landing block 137 merlot", "kind": "wine"},
   {"id": "lamoreaux-landing-riesling-ice-wine-2019", "match": "lamoreaux landing riesling ice", "kind": "wine"},
