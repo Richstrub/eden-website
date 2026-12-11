@@ -2,7 +2,7 @@
  * awards, photo and map are in assets/wines/<id>.json, loaded when a guest taps it.
  * match: every word must appear in the menu section + name + note (accents and case don't matter); when several
  * entries match, the one with the most words wins. A word starting with "-" must not appear ("-cocktails"). */
-window.EDEN_WINE_V = '16';
+window.EDEN_WINE_V = '17';
 window.EDEN_WINE_DETAILS = [
   {"id": "raventos-de-nit", "match": "raventos blanc nit", "kind": "wine"},
   {"id": "bonnet-ponson-coteaux-champenois-chamery-rouge-2022", "match": "bonnet ponson chamery rouge", "kind": "wine"},
@@ -98,7 +98,7 @@ window.EDEN_WINE_DETAILS = [
   {"id": "bideona-las-parcelas-blanco-rioja-alavesa-2021", "match": "bideona rioja las parcelas viura", "kind": "wine"},
   {"id": "los-bermejos-malvasia-volcanica-seco-2024", "match": "bodegas los bermejos lanzarote malvasia volcanica", "kind": "wine"},
   {"id": "brotherhood-new-york-premium-selection-dry-rose-2024", "match": "brotherhood premium selection rose", "kind": "wine"},
-  {"id": "brotherhood-new-york-premium-selection-merlot-2017", "match": "brotherhood premium selection merlot", "kind": "wine"},
+  {"id": "brotherhood-new-york-premium-selection-merlot-2017", "match": "brotherhood merlot", "kind": "wine", "blurb": "Merlot from America’s oldest winery, made from North Fork of Long Island fruit in a Right Bank Bordeaux mould: plummy and generous but with backbone, dark fruit and savoury herbs on a dry, medium- to full-bodied frame. A natural partner for lamb, beef or duck."},
   {"id": "brotherhood-ruby-port-new-york-state-nv", "match": "brotherhood ruby port", "kind": "wine"},
   {"id": "bruno-giacosa-nebbiolo-dalba-2023", "match": "bruno giacosa nebbiolo d alba", "kind": "wine"},
   {"id": "buttonwood-grove-gewurztraminer-finger-lakes-2022", "match": "buttonwood grove gewurztraminer", "kind": "wine"},
