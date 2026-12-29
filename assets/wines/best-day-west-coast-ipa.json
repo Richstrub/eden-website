@@ -1,0 +1,47 @@
+{
+ "kind": "beer",
+ "title": "Best Day Non-Alcoholic West Coast IPA",
+ "producer": "Best Day Brewing",
+ "region": "Sausalito · California",
+ "about": [
+  "Best Day Brewing, from Sausalito in Northern California, makes only non-alcoholic craft beer. Its beers are brewed to full strength first, and the alcohol is then removed at temperatures no higher than fermentation, a process meant to keep the aromas and flavors of the original beer.",
+  "The West Coast IPA is a nod to the classic Cascade hop: citrus and pine on the nose, grapefruit on the palate, a firm bite up front and a rich malt backbone, with a lingering bitterness. It is under 0.5% alcohol and about 68 calories a can."
+ ],
+ "facts": [
+  [
+   "Style",
+   "Non-alcoholic West Coast IPA"
+  ],
+  [
+   "Hops",
+   "Cascade"
+  ],
+  [
+   "Ingredients",
+   "Water, barley, hops, yeast"
+  ],
+  [
+   "Alcohol",
+   "Under 0.5%"
+  ]
+ ],
+ "awards": [
+  {
+   "score": "91",
+   "by": "Craft Beer & Brewing",
+   "note": "2022"
+  }
+ ],
+ "map": {
+  "lat": 37.8591,
+  "lng": -122.4853,
+  "place": "Best Day Brewing · Sausalito, California",
+  "label": "Best Day Brewing",
+  "town": "Sausalito, California"
+ },
+ "sources": [
+  "https://www.beerandbrewing.com/review/best-day-brewing-west-coast-ipa-1653585547",
+  "https://www.haggen.com/shop/product-details.970505500.html",
+  "https://goodeggs.com/bestdaybrewing/non-alcoholic-west-coast-ipa-6-pack/64c1662f7f2b9d0011251376"
+ ]
+}

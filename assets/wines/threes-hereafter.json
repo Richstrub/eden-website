@@ -1,0 +1,41 @@
+{
+ "kind": "beer",
+ "title": "Threes Brewing Hereafter",
+ "producer": "Threes Brewing",
+ "region": "Gowanus, Brooklyn · New York",
+ "about": [
+  "Threes Brewing opened in 2014 on Douglass Street in Gowanus, Brooklyn, a taproom and event space that also houses the brewery, a coffee shop and a restaurant. It is known for lagers, hop-forward American ales and mixed-culture beers, and now runs bars in Greenpoint, on Governors Island and in Huntington, Long Island.",
+  "Hereafter is its Oktoberfest lager, brewed the traditional way from German Pilsner, Vienna and Munich malts and hopped with German varieties including Hallertau Tradition, Tettnanger, Spalt Select and Hersbrucker. It is crisp and clean, on the lighter, less malty side of the style, closer to a modern festbier: toasted bread and a little caramel, with a dry, gently spicy finish."
+ ],
+ "facts": [
+  [
+   "Style",
+   "Oktoberfest lager"
+  ],
+  [
+   "Malt",
+   "German Pilsner, Vienna and Munich"
+  ],
+  [
+   "Hops",
+   "Tradition, Tettnanger, Spalt Select, Hersbrucker"
+  ],
+  [
+   "Alcohol",
+   "5.3–5.5%"
+  ]
+ ],
+ "awards": [],
+ "map": {
+  "lat": 40.6797,
+  "lng": -73.9827,
+  "place": "Threes Brewing · Gowanus, Brooklyn",
+  "label": "Threes Brewing",
+  "town": "Brooklyn, New York"
+ },
+ "sources": [
+  "https://threesbrewing.com/products/hereafter-oktoberfest-lager",
+  "https://www.brewbound.com/news/threes-brewing-releases-oktoberfest-lager",
+  "https://tavour.com/b/hereafter-b578632"
+ ]
+}

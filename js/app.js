@@ -263,7 +263,7 @@
     }
     return (wdMemo[n]=best);
   }
-  function wKind(i){var e=(window.EDEN_WINE_DETAILS||[])[i];return e&&e.kind==='spirit'?'spirit':'wine'}
+  function wKind(i){var e=(window.EDEN_WINE_DETAILS||[])[i];return e&&(e.kind==='spirit'||e.kind==='beer')?e.kind:'wine'}
   // a wine or spirit with no tasting note on the menu borrows the short one from its About file (js/wine-details.js "blurb")
   function descOf(it,sec){if(it.desc)return it.desc;var L=window.EDEN_WINE_DETAILS,i=wineDetail(it,sec);return i>=0&&L&&L[i]&&L[i].blurb?L[i].blurb:''}
   function moreAttr(it,sec){var i=wineDetail(it,sec);return i<0?'':' data-more="'+i+'" tabindex="0" role="button" aria-haspopup="dialog" aria-label="'+esc(it.name)+': more about this '+wKind(i)+'"'}
@@ -302,7 +302,7 @@
   }
   function openWine(D,menuName,from){
     closeWine();
-    var name=D.title||menuName,kind=D.kind==='spirit'?'spirit':D.kind==='partner'?'partner':'wine';
+    var name=D.title||menuName,kind=D.kind==='spirit'?'spirit':D.kind==='beer'?'beer':D.kind==='partner'?'partner':'wine';
     var m=D.map,mapH='',osm='';
     if(m&&m.lat!=null){
       var dx=0.06,dy=0.035,bbox=[m.lng-dx,m.lat-dy,m.lng+dx,m.lat+dy].join(',');
@@ -320,7 +320,7 @@
       (im?'<figure class="wd-bottle"><img src="'+esc(im.src)+'" alt="'+esc(im.alt||name)+'" width="'+(im.w||560)+'" height="'+(im.h||1226)+'" decoding="async" onerror="this.parentNode.parentNode.classList.remove(\'has-img\');this.parentNode.remove()">'+(im.credit?'<figcaption>'+esc(im.credit)+'</figcaption>':'')+'</figure>':'')+'</div>'+
       (aw?'<div class="wd-sec"><h3>Scores &amp; awards</h3><ul class="wd-awards">'+aw+'</ul></div>':'')+
       '<div class="wd-sec wd-about">'+(D.about||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>'+
-      (facts?'<div class="wd-sec"><h3>'+(kind==='spirit'?'In the bottle':kind==='partner'?'At a glance':'In the glass')+'</h3><dl class="wd-facts">'+facts+'</dl></div>':'')+
+      (facts?'<div class="wd-sec"><h3>'+(kind==='spirit'?'In the bottle':kind==='beer'?'In the glass':kind==='partner'?'At a glance':'In the glass')+'</h3><dl class="wd-facts">'+facts+'</dl></div>':'')+
       (mapH?'<div class="wd-sec"><h3>'+(kind==='partner'?'Where they are':'Where it’s made')+'</h3>'+mapH+'</div>':'')+
       (D.links&&D.links.length?'<div class="wd-sec wd-links">'+D.links.map(function(l){return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join('')+'</div>':'')+
       '</div></div>';

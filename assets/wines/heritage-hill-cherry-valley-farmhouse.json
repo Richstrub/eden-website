@@ -1,0 +1,53 @@
+{
+ "kind": "beer",
+ "title": "Heritage Hill Cherry Valley Farmhouse",
+ "producer": "Heritage Hill Brewhouse",
+ "region": "Pompey · Onondaga County, New York",
+ "about": [
+  "Heritage Hill Brewhouse is a farm brewery and restaurant on Palladino Farms, a generations-old farmstead high in the hills of Pompey, southeast of Syracuse, with views across eight counties and toward Onondaga Lake. Owner Dan Palladino opened it in the fall of 2018, and the farm still grows grain for the beer, raises cattle and keeps animals that wander the property.",
+  "Cherry Valley Farmhouse is a Belgian-style farmhouse saison brewed entirely from New York ingredients: Pilsner, white wheat, Vienna and Munich malts from 1886 Malt House in Fulton, and wild hops from 3 Brothers Hops in Kirkville. It is fermented with a Belgian farmhouse yeast blend and conditioned on Montmorency tart cherries, which give it a tart, lightly funky character and a dry finish.",
+  "In 2019 it won a bronze medal in the fruit beer category at the Great American Beer Festival in Denver, the largest commercial beer competition in the world, and it may have been the first GABF medal winner brewed only with New York State hops and grain."
+ ],
+ "facts": [
+  [
+   "Style",
+   "Belgian farmhouse saison with tart cherry"
+  ],
+  [
+   "Malt",
+   "NY Pilsner, white wheat, Vienna and Munich (1886 Malt House, Fulton)"
+  ],
+  [
+   "Hops",
+   "Wild hops from 3 Brothers Hops, Kirkville, NY"
+  ],
+  [
+   "Fruit",
+   "Montmorency tart cherries"
+  ],
+  [
+   "Alcohol",
+   "5.6%"
+  ]
+ ],
+ "awards": [
+  {
+   "score": "Bronze",
+   "by": "Great American Beer Festival",
+   "note": "2019, fruit beer"
+  }
+ ],
+ "map": {
+  "lat": 42.958,
+  "lng": -75.997,
+  "place": "Heritage Hill Brewhouse · Pompey, New York",
+  "label": "Heritage Hill Brewhouse",
+  "town": "Pompey, New York"
+ },
+ "sources": [
+  "https://heritagehillbrewery.com/press-releases%2Fawards",
+  "https://beermenus.com/beers/390779-heritage-hill-cherry-valley-farmhouse",
+  "https://hopculture.com/the-hop-review/detour-heritagehill",
+  "https://discoverupstateny.com/packages/6733/heritage-hill-brewhouse"
+ ]
+}

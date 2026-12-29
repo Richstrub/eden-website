@@ -1,0 +1,37 @@
+{
+ "kind": "beer",
+ "title": "KCBC Harvest Zombie",
+ "producer": "Kings County Brewers Collective (KCBC)",
+ "region": "Bushwick, Brooklyn · New York",
+ "about": [
+  "Kings County Brewers Collective, known as KCBC, is a Brooklyn brewery that has become one of the best-known names in New York City craft beer, and its taproom draws crowds on release days. Its Zombie series of fruited sours began with the original Birthday Zombie in 2017 and now runs to dozens of versions, each with its own mix of fruit.",
+  "Harvest Zombie is the autumn version: a sour ale with blueberry, blackberry, tart cherry and apple. Expect a jammy, deep-purple pour, bright berry and orchard-fruit tartness, and a brisk, refreshing finish."
+ ],
+ "facts": [
+  [
+   "Style",
+   "Fruited sour ale"
+  ],
+  [
+   "Fruit",
+   "Blueberry, blackberry, tart cherry, apple"
+  ],
+  [
+   "Alcohol",
+   "5.0%"
+  ]
+ ],
+ "awards": [],
+ "map": {
+  "lat": 40.7068,
+  "lng": -73.9234,
+  "place": "Kings County Brewers Collective · Brooklyn, New York",
+  "label": "KCBC",
+  "town": "Brooklyn, New York"
+ },
+ "sources": [
+  "https://www.beermenus.com/beers/566330-kcbc-harvest-zombie",
+  "https://www.decibelmagazine.com/?p=46010",
+  "https://tavour.com/b/mad-fat-zombie-b249775"
+ ]
+}

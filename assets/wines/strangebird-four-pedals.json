@@ -1,0 +1,42 @@
+{
+ "kind": "beer",
+ "title": "Strangebird Four Pedals",
+ "producer": "Strangebird",
+ "region": "Rochester · New York",
+ "about": [
+  "Strangebird is a brewery and restaurant on Marshall Street in Rochester that opened in January 2021, put together by a team of local beer and restaurant veterans and soon called a beer and culinary supergroup. It was named Brewery of the Year at the 2022 New York State Craft Beer Competition, and head brewer Micah Krichinsky is known for experimenting.",
+  "Four Pedals is an unfiltered Italian-style pilsner brewed with barley malt grown in Italy and hopped with Contessa and Lemondrop hops from Washington State, then dry hopped with the same hops after fermentation. The first versions were made with Italian plums; when plums became hard to get after poor harvests, the brewery turned it into this hop-forward pilsner.",
+  "The name is a happy accident: plum blossoms have four petals, and somewhere between the brewers and the label artist “petals” became “pedals,” so the can shows bicycle pedals as the leaves of a flower. Expect a crisp, biscuity pils with lemony, floral hops and a dry finish."
+ ],
+ "facts": [
+  [
+   "Style",
+   "Italian pilsner, unfiltered and dry hopped"
+  ],
+  [
+   "Malt",
+   "Barley malt grown in Italy"
+  ],
+  [
+   "Hops",
+   "Contessa and Lemondrop"
+  ],
+  [
+   "Alcohol",
+   "5.25%"
+  ]
+ ],
+ "awards": [],
+ "map": {
+  "lat": 43.1512,
+  "lng": -77.5967,
+  "place": "Strangebird · Rochester, New York",
+  "label": "Strangebird",
+  "town": "Rochester, New York"
+ },
+ "sources": [
+  "https://order.toasttab.com/online/strangebirdbeer",
+  "https://www.beermenus.com/beers/557330-strangebird-four-pedals",
+  "https://brewingindustryguide.com/case-study-strangebird"
+ ]
+}

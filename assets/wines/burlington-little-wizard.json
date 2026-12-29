@@ -1,0 +1,42 @@
+{
+ "kind": "beer",
+ "title": "Burlington Little Wizard",
+ "producer": "Burlington Beer Company",
+ "region": "Williston · Vermont",
+ "about": [
+  "Burlington Beer Company is an independent Vermont craft brewery founded by Joe Lemnah in 2014, known for hazy, hop-forward pale ales and IPAs as well as lagers and English-style dark beers. It brews and cans in Williston, just outside Burlington.",
+  "Little Wizard is the session-strength little sibling of the brewery's flagship Double IPA, It's Complicated Being a Wizard. It uses the same hops at a more sessionable 6%, and pours a bright straw yellow, hazy in the New England style.",
+  "Expect ripe pineapple, juicy nectarine and a zest of orange, wrapped in a piney freshness, with a soft body and a clean finish. It is good with grilled seafood, spicy dishes and anything charred."
+ ],
+ "facts": [
+  [
+   "Style",
+   "New England / hazy IPA"
+  ],
+  [
+   "Hops",
+   "The same hops as the brewery's Wizard Double IPA"
+  ],
+  [
+   "Alcohol",
+   "6.0%"
+  ],
+  [
+   "Notes",
+   "Pineapple, nectarine, orange zest, pine"
+  ]
+ ],
+ "awards": [],
+ "map": {
+  "lat": 44.447,
+  "lng": -73.112,
+  "place": "Burlington Beer Company · Williston, Vermont",
+  "label": "Burlington Beer Company",
+  "town": "Williston, Vermont"
+ },
+ "sources": [
+  "https://beermenus.com/beers/525538-burlington-little-wizard",
+  "https://www.totalwine.com/beer/ale/ipa-india-pale-ale/session-ipa/burlington-little-wizard/p/2126246841",
+  "https://winedispensary.com/products/burlington-beer-company-little-wizard-ipa-williston-vermont"
+ ]
+}

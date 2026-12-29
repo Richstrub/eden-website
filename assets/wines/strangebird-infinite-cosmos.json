@@ -1,0 +1,36 @@
+{
+ "kind": "beer",
+ "title": "Strangebird Infinite Cosmos",
+ "producer": "Strangebird",
+ "region": "Rochester · New York",
+ "about": [
+  "Strangebird is a brewery and restaurant on Marshall Street in Rochester that opened in January 2021, and was named Brewery of the Year at the 2022 New York State Craft Beer Competition.",
+  "Infinite Cosmos is the brewery's Belgian white, or witbier, brewed with the style's traditional ingredients: wheat, orange peel, coriander and a touch of white pepper. It is hazy and pale, soft on the palate and very easy to drink, with citrus and gentle spice and a light, refreshing finish."
+ ],
+ "facts": [
+  [
+   "Style",
+   "Belgian white (witbier)"
+  ],
+  [
+   "Spices",
+   "Orange peel, coriander, white pepper"
+  ],
+  [
+   "Alcohol",
+   "5.3%"
+  ]
+ ],
+ "awards": [],
+ "map": {
+  "lat": 43.1512,
+  "lng": -77.5967,
+  "place": "Strangebird · Rochester, New York",
+  "label": "Strangebird",
+  "town": "Rochester, New York"
+ },
+ "sources": [
+  "https://strangebirdbeer.com/shop/ics",
+  "https://untappd.com/b/strangebird-infinite-cosmos/6053132"
+ ]
+}
