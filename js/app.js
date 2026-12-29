@@ -270,9 +270,29 @@
   function moreHint(it,c,sec){var i=wineDetail(it,sec);return i<0?'':'<span class="'+c+'-more">About this '+wKind(i)+' &rsaquo;</span>'}
   var wdOpen=null,wdCache={},wdWant=0;
   function closeWine(){wdWant++;if(!wdOpen)return;var w=wdOpen;wdOpen=null;w.el.classList.remove('on');document.removeEventListener('keydown',w.key);setTimeout(function(){w.el.remove()},250);if(w.back&&w.back.focus)try{w.back.focus({preventScroll:true})}catch(e){}}
+  /* About text written on the staff site (Item library → Edit) is kept in site_docs "site/about/<key>":
+     { id: an About file's id (its text replaces the file's), or none (a new About page), match, kind, title, about:[...] } */
+  var aboutDocs={},aboutBase=null;
+  function applyAboutDocs(){
+    var L=window.EDEN_WINE_DETAILS||(window.EDEN_WINE_DETAILS=[]);
+    if(aboutBase==null)aboutBase=L.length;
+    L.length=aboutBase;                              // drop the pages added last time, then add the current ones
+    L.forEach(function(e){delete e.over});
+    Object.keys(aboutDocs).forEach(function(k){
+      var d=aboutDocs[k];if(!d||!d.about||!d.about.length)return;
+      var hit=d.id?L.filter(function(e){return e.id===d.id})[0]:null;
+      if(hit){hit.over=d;if(d.blurb)hit.blurb=d.blurb}
+      else if(d.match)L.push({id:'doc-'+k,match:d.match,kind:d.kind||'wine',blurb:d.blurb||'',about:d.about,title:d.title||'',producer:d.producer||'',region:d.region||'',facts:d.facts||[],map:d.map||null});
+    });
+    wdMemo={};
+  }
   function wineData(i){
     var e=(window.EDEN_WINE_DETAILS||[])[i];if(!e)return Promise.reject();
     if(e.about)return Promise.resolve(e);            // full entry kept inline
+    if(e.over)return fetchWine(e).then(function(F){F=JSON.parse(JSON.stringify(F));F.about=e.over.about;return F},function(){return {title:e.over.title||'',kind:e.kind,about:e.over.about}});
+    return fetchWine(e);
+  }
+  function fetchWine(e){
     if(!wdCache[e.id])wdCache[e.id]=fetch('assets/wines/'+encodeURIComponent(e.id)+'.json?v='+(window.EDEN_WINE_V||'')).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(x){delete wdCache[e.id];throw x});
     return wdCache[e.id];
   }
@@ -1154,6 +1174,7 @@
           var g={};q.docs.forEach(function(doc){g[doc.id]=doc.data()});store.groups=g;store.have.groups=true;applyStore(q.metadata.hasPendingWrites);
         },function(){});
         db.doc('site/team').onSnapshot(function(snap){teamDoc=snap.exists?snap.data():null},function(){});
+        db.collection('site/about').onSnapshot(function(q){var a={};q.docs.forEach(function(doc){a[doc.id]=doc.data()});aboutDocs=a;applyAboutDocs();applyStore(false)},function(){});
         db.doc('site/supper').onSnapshot(function(snap){
           store.have.supper=true;store.supper=snap.exists?snap.data():undefined;applyStore(snap.metadata.hasPendingWrites);
         },function(){});
