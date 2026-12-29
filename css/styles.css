@@ -1113,3 +1113,9 @@ html.gp-open{overflow:hidden}
   .gp-title{font-size:52px}
   .gp-card .gp-lede{font-size:17px;margin:20px 0 30px}
 }
+/* wine list: region headings inside each style (New York first), and the glass list's New York marker */
+.mi-reg{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ember);padding:22px 0 6px;break-after:avoid;break-inside:avoid}
+.ml .mi-reg:first-child{padding-top:4px}
+.mi-reg[hidden],.pad-reg[hidden]{display:none}
+.mi-ny .mi-name::after{content:"NY";font-family:var(--sans,inherit);font-size:.62rem;letter-spacing:.14em;vertical-align:middle;margin-left:8px;padding:2px 6px;border:1px solid currentColor;border-radius:3px;opacity:.7}
+.pad-reg{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ember);padding:18px 0 4px;grid-column:1/-1}

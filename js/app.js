@@ -130,16 +130,58 @@
     if(mode==='country'||mode==='style'||mode==='grape'||mode==='glass'||mode==='bottle'){if(it.appellation)bits.push(it.appellation)}
     if(mode==='appellation'&&it.grape)bits.push(it.grape);
     if(mode==='country'&&it.grape)bits.push(it.grape);
+    var dt=dryOf(it,it._style);if(dt)bits.push(dt);
     if(it.som)bits.push('Sommelier selection');
     if(mode==='glass'){o.price=it.glass||'';if(it.bottle)bits.push('Bottle '+it.bottle)}
     else{o.price=it.bottle||(it.glass?it.glass+' glass':it.price);if(it.glass&&it.bottle)bits.push('By the glass '+it.glass)}
-    o.src=bits.join(' · ');return o;
+    o.src=bits.join(' · ');if(it._sub)o.sub=it._sub;if(it._style)o.style=it._style;if(isNY(it))o.ny=1;return o;
+  }
+  /* style view: glass pours first, then each style New York first (by region), then country by country, cheapest first */
+  function isNY(it){return /new york|\bny\b/i.test([it.appellation,it.src].join(' '))&&(!it.country||/united states|usa/i.test(it.country))}
+  var NY_REG=[['Finger Lakes',/finger lakes|seneca|cayuga|keuka|canandaigua/i],['Long Island',/long island|north fork|hamptons/i],['Hudson Valley',/hudson/i],['Western New York',/niagara|lake erie/i]];
+  function regionOf(it,style){
+    var a=[it.appellation,it.src].join(' ');
+    if(isNY(it)){for(var i=0;i<NY_REG.length;i++)if(NY_REG[i][1].test(a))return NY_REG[i][0];return 'New York'}
+    var c=it.country||'';
+    if(/united states|usa/i.test(c))return 'Elsewhere in the US';
+    if(/sparkling/i.test(style||'')&&/champagne/i.test(a))return 'Champagne';
+    return c||'Other';
+  }
+  function regionRank(r){for(var i=0;i<NY_REG.length;i++)if(NY_REG[i][0]===r)return i;return r==='New York'?NY_REG.length:99}
+  /* dryness, for sparkling wine (or any wine given one in the staff item library: it.dry) */
+  function dryOf(it,style){
+    if(it.dry)return it.dry;if(!/sparkling/i.test(style||''))return '';
+    var n=String(it.name||'');
+    if(/zero dosage|pas dos|brut nature|non dos|dosage z/i.test(n))return 'Zero dosage';
+    if(/extra[- ]brut/i.test(n))return 'Extra brut';
+    if(/semi[- ]?dry|demi[- ]sec|off[- ]dry|amabile/i.test(n))return 'Semi-dry';
+    if(/\bsweet\b|\bdoux\b|\bdolce\b/i.test(n))return 'Sweet';
+    if(/\bbrut\b/i.test(n))return 'Brut';
+    if(/\bdry\b/i.test(n))return 'Dry';
+    return '';
+  }
+  function wNum(p){var n=parseFloat(String(p||'').replace(/[^0-9.]/g,''));return isNaN(n)?1e9:n}
+  function sortRegions(items,style,price){
+    var map={},order=[];
+    items.forEach(function(it){var r=regionOf(it,style);if(!map[r]){map[r]=[];order.push(r)}map[r].push(it)});
+    order.sort(function(p,q){return regionRank(p)-regionRank(q)||map[q].length-map[p].length||p.localeCompare(q)});
+    var out=[];
+    order.forEach(function(r){map[r].slice().sort(function(x,y){return wNum(price(x))-wNum(price(y))||String(x.name).localeCompare(String(y.name))}).forEach(function(it){out.push(Object.assign({},it,{_sub:r,_style:style}))})});
+    return out;
+  }
+  function styleGroups(groups){
+    var glass=[];
+    groups.forEach(function(g){sortRegions(g.items.filter(function(it){return !!it.glass}),g.title,function(x){return x.glass}).forEach(function(it){it._sub=g.title;glass.push(it)})});
+    var out=[];
+    if(glass.length)out.push({title:'By the glass',note:'Every wine we pour by the glass, New York first.',items:glass.map(function(it){return wineItem(it,'glass')})});
+    groups.forEach(function(g){out.push({title:g.title,note:g.note,noteAfter:g.noteAfter,items:sortRegions(g.items,g.title,function(x){return x.bottle||x.glass||x.price}).map(function(it){return wineItem(it,'style')})})});
+    return out;
   }
   function wineGroups(t,mode){
     var groups=(t.groups||[]).map(function(g){return{title:g.title,note:g.note,noteAfter:g.noteAfter,items:(g.items||[]).filter(shown)}}).filter(function(g){return g.items.length});
-    if(mode==='style')return groups.map(function(g){return{title:g.title,note:g.note,noteAfter:g.noteAfter,items:g.items.map(function(it){return wineItem(it,mode)})}});
+    if(mode==='style')return styleGroups(groups);
     var all=[];groups.forEach(function(g){g.items.forEach(function(it){all.push({it:it,style:g.title})})});
-    var num=function(p){var n=parseFloat(String(p||'').replace(/[^0-9.]/g,''));return isNaN(n)?1e9:n};
+    var num=wNum;
     if(mode==='glass'||mode==='bottle'){
       return groups.map(function(g){
         var items=g.items.filter(function(it){return mode==='glass'?!!it.glass:!!it.bottle});
@@ -470,13 +512,15 @@
       h+='<div class="mg"'+(idp?' id="'+idp+gi+'"':'')+'><h3 class="mg-title">'+esc(g.title)+'</h3>';
       if(g.note)h+='<p class="mg-note">'+esc(g.note)+'</p>';
       h+='<ul class="ml">';
-      var anc=items.some(cutsAnchor),subs=anc?items.filter(cutOf):[];
+      var anc=items.some(cutsAnchor),subs=anc?items.filter(cutOf):[],lastSub=null;
       items.forEach(function(it){
         if(anc&&cutOf(it))return; // tonight's cuts sit inside the Specialty Cuts line as a subsection
-        h+='<li class="mi'+(cutsAnchor(it)&&subs.length?' mi-cutsec':'')+(wineDetail(it,g.title)<0&&!cutOf(it)&&!cutsAnchor(it)?'':' has-more')+'"'+moreAttr(it,g.title)+cutAttr(it)+(it.country?' data-country="'+esc(it.country)+'" data-app="'+esc(it.app||'')+'"':'')+(idp==='wg-'?' data-q="'+esc(padNorm([it.name,it.src,it.country,it.appellation,it.app,it.grape,it.desc,g.title,it.glass?'by the glass':''].join(' ')))+'"':'')+'><div class="mi-head"><span class="mi-name">'+esc(it.name)+dietHTML(it,'mi')+'</span><span class="mi-dots"></span><span class="mi-price">'+esc(cutPrice(it))+'</span></div>';
+        if(it.sub&&it.sub!==lastSub){lastSub=it.sub;h+='<li class="mi-reg">'+esc(it.sub)+'</li>'}
+        var sec=it.style||g.title;
+        h+='<li class="mi'+(it.ny&&g.title==='By the glass'?' mi-ny':'')+(cutsAnchor(it)&&subs.length?' mi-cutsec':'')+(wineDetail(it,sec)<0&&!cutOf(it)&&!cutsAnchor(it)?'':' has-more')+'"'+moreAttr(it,sec)+cutAttr(it)+(it.country?' data-country="'+esc(it.country)+'" data-app="'+esc(it.app||'')+'"':'')+(idp==='wg-'?' data-q="'+esc(padNorm([it.name,it.src,it.country,it.appellation,it.app,it.grape,it.desc,g.title,it.glass?'by the glass':''].join(' ')))+'"':'')+'><div class="mi-head"><span class="mi-name">'+esc(it.name)+dietHTML(it,'mi')+'</span><span class="mi-dots"></span><span class="mi-price">'+esc(cutPrice(it))+'</span></div>';
         if(it.src)h+=srcHTML(it.src,'mi-src');
-        var dd=descOf(it,g.title);if(dd)h+='<div class="mi-desc">'+esc(dd)+'</div>';
-        h+=moreHint(it,'mi',g.title)+cutHint(it,'mi');
+        var dd=descOf(it,sec);if(dd)h+='<div class="mi-desc">'+esc(dd)+'</div>';
+        h+=moreHint(it,'mi',sec)+cutHint(it,'mi');
         if(cutsAnchor(it)&&subs.length)h+=subCutsHTML(subs,'mi');
         h+=pairHTML(it,'mi');
         h+='</li>';
@@ -575,6 +619,7 @@
   function siteFilter(panel){
     var words=padNorm(siteWq).split(' ').filter(Boolean),n=0,body=panel.querySelector('.wine-body');
     panel.querySelectorAll('.mi[data-q]').forEach(function(el){var ok=words.every(function(w){return el.dataset.q.indexOf(w)>=0});el.hidden=!ok;if(ok)n++});
+    panel.querySelectorAll('.wine-body .mi-reg').forEach(function(r){var e=r.nextElementSibling,any=false;while(e&&!e.classList.contains('mi-reg')){if(!e.hidden){any=true;break}e=e.nextElementSibling}r.hidden=!any});
     panel.querySelectorAll('.wine-body .mg').forEach(function(g){g.hidden=!!words.length&&!g.querySelector('.mi:not([hidden])')});
     panel.querySelectorAll('.wn-sub a').forEach(function(a){var g=document.getElementById(a.dataset.target);a.hidden=!!(g&&g.hidden)});
     var none=body.querySelector('.wn-none');
@@ -723,13 +768,15 @@
       h+='<div class="pad-group" id="pg'+gi+'"><div class="pad-gt">'+esc(g.title)+'</div>';
       if(g.note)h+='<p class="pad-note">'+esc(g.note)+'</p>';
       if(big)h+='<div class="pad-items">';
-      var anc=items.some(cutsAnchor),subs=anc?items.filter(cutOf):[];
+      var anc=items.some(cutsAnchor),subs=anc?items.filter(cutOf):[],lastSub=null;
       items.forEach(function(it){
         if(anc&&cutOf(it))return;
-        h+='<div class="pad-item'+(cutsAnchor(it)&&subs.length?' pad-cutsec':'')+(wineDetail(it,g.title)<0&&!cutOf(it)&&!cutsAnchor(it)?'':' has-more')+'"'+moreAttr(it,g.title)+cutAttr(it)+(it.country?' data-country="'+esc(it.country)+'" data-app="'+esc(it.app||'')+'"':'')+(wine?' data-q="'+esc(padNorm([it.name,it.src,it.country,it.appellation,it.app,it.grape,it.desc,g.title,it.glass?'by the glass':''].join(' ')))+'"':'')+'><div class="pad-ih"><span class="pad-name">'+esc(it.name)+dietHTML(it,'pad')+'</span><span class="pad-dots"></span><span class="pad-price">'+esc(cutPrice(it))+'</span></div>';
+        if(it.sub&&it.sub!==lastSub){lastSub=it.sub;h+='<div class="pad-reg">'+esc(it.sub)+'</div>'}
+        var sec=it.style||g.title;
+        h+='<div class="pad-item'+(cutsAnchor(it)&&subs.length?' pad-cutsec':'')+(wineDetail(it,sec)<0&&!cutOf(it)&&!cutsAnchor(it)?'':' has-more')+'"'+moreAttr(it,sec)+cutAttr(it)+(it.country?' data-country="'+esc(it.country)+'" data-app="'+esc(it.app||'')+'"':'')+(wine?' data-q="'+esc(padNorm([it.name,it.src,it.country,it.appellation,it.app,it.grape,it.desc,g.title,it.glass?'by the glass':''].join(' ')))+'"':'')+'><div class="pad-ih"><span class="pad-name">'+esc(it.name)+dietHTML(it,'pad')+'</span><span class="pad-dots"></span><span class="pad-price">'+esc(cutPrice(it))+'</span></div>';
         if(it.src)h+=srcHTML(it.src,'pad-src');
-        var pd=descOf(it,g.title);if(pd)h+='<div class="pad-desc">'+esc(pd)+'</div>';
-        h+=moreHint(it,'pad',g.title)+cutHint(it,'pad');
+        var pd=descOf(it,sec);if(pd)h+='<div class="pad-desc">'+esc(pd)+'</div>';
+        h+=moreHint(it,'pad',sec)+cutHint(it,'pad');
         if(cutsAnchor(it)&&subs.length)h+=subCutsHTML(subs,'pad');
         h+=pairHTML(it,'pad');
         h+='</div>';
@@ -770,6 +817,7 @@
   function padFilter(){
     var main=document.getElementById('padMain'),words=padNorm(pad.wq).split(' ').filter(Boolean),n=0;
     main.querySelectorAll('.pad-item[data-q]').forEach(function(el){var ok=words.every(function(w){return el.dataset.q.indexOf(w)>=0});el.hidden=!ok;if(ok)n++});
+    main.querySelectorAll('.pad-reg').forEach(function(r){var e=r.nextElementSibling,any=false;while(e&&!e.classList.contains('pad-reg')){if(!e.hidden&&e.classList.contains('pad-item')){any=true;break}e=e.nextElementSibling}r.hidden=!any});
     main.querySelectorAll('.pad-group').forEach(function(g){g.hidden=!!words.length&&!g.querySelector('.pad-item:not([hidden])')});
     document.querySelectorAll('#padWcol .wc-sub a').forEach(function(a){var g=document.getElementById(a.dataset.target);a.hidden=!!(g&&g.hidden)});
     var none=main.querySelector('.pad-none');
